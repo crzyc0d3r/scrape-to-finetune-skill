@@ -1,0 +1,30 @@
+[
+  {
+    "source": "https://example.com/forum/python/thread/101",
+    "title": "How do I merge two dictionaries in Python?",
+    "question": "How do I merge two dictionaries in Python? I need values from the second dict to win on key conflicts.",
+    "answer": "On Python 3.9+ use the union operator: `merged = a | b` — values from `b` win on conflicts. On 3.5–3.8 use unpacking: `merged = {**a, **b}`. For in-place merging, `a |= b` or `a.update(b)`. If you need conflict-resolution logic (say, summing values), iterate explicitly or use `collections.ChainMap` when you only need a read-only view.",
+    "score": 412
+  },
+  {
+    "source": "https://example.com/forum/python/thread/102",
+    "title": "Why is my list comprehension slower than a for loop?",
+    "question": "I rewrote a for loop as a list comprehension and it got slower. The comprehension calls a function that builds a list I immediately throw away. What am I missing?",
+    "answer": "A list comprehension materializes the whole result list. If you discard it, you're paying allocation for nothing — that's why your version got slower. When you only need the side effects, keep the plain loop. When you need aggregation, feed a generator expression to the consumer (`sum(f(x) for x in xs)`) so no intermediate list exists. Comprehensions win when you actually keep the list: the loop body runs as optimized bytecode without repeated `.append` attribute lookups.",
+    "score": 287
+  },
+  {
+    "source": "https://example.com/forum/python/thread/103",
+    "title": "When should I use dataclasses vs namedtuples?",
+    "question": "When should I use dataclasses instead of namedtuples for small record types?",
+    "answer": "Reach for `@dataclass` when records are mutable, need defaults, methods, or `__post_init__` validation — and use `frozen=True` plus `slots=True` when you want immutability with low memory overhead. `NamedTuple` still shines when you want tuple behavior: unpacking, indexing, hashability by default, and compatibility with APIs expecting tuples. Rule of thumb: model behavior-bearing records as dataclasses; model plain value bundles that flow through tuple-shaped code as namedtuples.",
+    "score": 198
+  },
+  {
+    "source": "https://example.com/forum/python/thread/104",
+    "title": "How to handle KeyError cleanly?",
+    "question": "ok so getting KeyError",
+    "answer": "Use .get().",
+    "score": 3
+  }
+]

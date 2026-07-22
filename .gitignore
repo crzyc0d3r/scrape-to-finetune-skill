@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+dataset.jsonl
+sft-output/
+out/
+wandb/
+*.log

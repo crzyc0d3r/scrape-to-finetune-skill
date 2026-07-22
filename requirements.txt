@@ -1,0 +1,8 @@
+# Local pipeline steps (build/validate) are stdlib-only.
+# Training + job submission:
+trl>=0.14
+transformers>=4.46
+datasets>=3.0
+accelerate>=1.0
+trackio
+huggingface_hub[cli]>=0.26
