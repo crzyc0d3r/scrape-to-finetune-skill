@@ -1,4 +1,4 @@
-# Scrape-to-Finetune Skill
+# From web data to a fine-tuning dataset
 
 An agent skill plus supporting scripts that close the biggest gap in "fine-tune a model from plain English" workflows: **where the training data comes from**. Fine-tuning skills for coding agents typically assume a clean dataset already sits on the Hugging Face Hub. This project adds the missing front half — live web data collection via [Bright Data's Web MCP](https://github.com/brightdata/brightdata-mcp) — so an agent can execute a request like:
 
@@ -10,37 +10,19 @@ The skill file (`skill/SKILL.md`) follows the [Agent Skills](https://agentskills
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Collect["1 · Collect (agent + Web MCP)"]
-        A[Plain-English request] --> B[Coding agent<br/>skill/SKILL.md]
-        B -->|search_engine<br/>scrape_as_markdown<br/>web_data_*| C[Bright Data Web MCP]
-        C --> D[scraped_threads.json]
-    end
-    subgraph Build["2 · Build + validate (local, stdlib-only)"]
-        D --> E[build_dataset.py<br/>dedupe · scrub PII · filter]
-        E --> F[dataset.jsonl<br/>chat 'messages' format]
-        F --> G{validate_dataset.py}
-    end
-    subgraph Train["3 · Train (Hugging Face Jobs)"]
-        G -->|OK| H[submit_job.py<br/>hf jobs uv run]
-        H --> I[train_sft.py<br/>TRL SFTTrainer + Trackio]
-        I -->|push_to_hub| J[(Model on HF Hub)]
-    end
-    G -->|FAIL| E
-```
+![From web data to a fine-tuning dataset workflow from Plain-English request to Model on HF Hub](docs/architecture.svg)
 
 ## Code map
 
 | Path | Responsibility |
 |---|---|
-| `skill/SKILL.md` | The agent-facing skill: when to trigger, which MCP tools to use per platform, the 5-step workflow, hardware guide, failure playbook. |
-| `scripts/build_dataset.py` | Scraped JSON → TRL-ready JSONL (`{"messages": [...]}`): question→user / answer→assistant mapping, dedupe, length/score filters, email/phone scrubbing. Stdlib-only. |
-| `scripts/validate_dataset.py` | Gate before GPU spend: per-line JSON validity, role alternation, non-empty turns, minimum corpus size. Non-zero exit on failure so pipelines can rely on it. Stdlib-only. |
-| `scripts/train_sft.py` | Self-contained PEP 723 UV script: TRL `SFTTrainer` fine-tune (default `Qwen/Qwen3-0.6B`), optional Trackio monitoring, `push_to_hub` so results survive the ephemeral job VM. |
-| `scripts/submit_job.py` | Wraps `hf jobs uv run`: hardware flavor selection, timeout, `HF_TOKEN` secret forwarding, `--dry-run` to inspect the exact command. |
-| `mcp.config.example.json` | Bright Data Web MCP server config with `BRIGHTDATA_API_TOKEN` placeholder. |
-| `sample_data/scraped_threads.json` | Tiny synthetic example of scraper output so the build/validate steps run offline. |
+| [`skill/SKILL.md`](skill/SKILL.md) | The agent-facing skill: when to trigger, which MCP tools to use per platform, the 5-step workflow, hardware guide, failure playbook. |
+| [`scripts/build_dataset.py`](scripts/build_dataset.py) | Scraped JSON → TRL-ready JSONL (`{"messages": [...]}`): question→user / answer→assistant mapping, dedupe, length/score filters, email/phone scrubbing. Stdlib-only. |
+| [`scripts/validate_dataset.py`](scripts/validate_dataset.py) | Gate before GPU spend: per-line JSON validity, role alternation, non-empty turns, minimum corpus size. Non-zero exit on failure so pipelines can rely on it. Stdlib-only. |
+| [`scripts/train_sft.py`](scripts/train_sft.py) | Self-contained PEP 723 UV script: TRL `SFTTrainer` fine-tune (default `Qwen/Qwen3-0.6B`), optional Trackio monitoring, `push_to_hub` so results survive the ephemeral job VM. |
+| [`scripts/submit_job.py`](scripts/submit_job.py) | Wraps `hf jobs uv run`: hardware flavor selection, timeout, `HF_TOKEN` secret forwarding, `--dry-run` to inspect the exact command. |
+| [`mcp.config.example.json`](mcp.config.example.json) | Bright Data Web MCP server config with `BRIGHTDATA_API_TOKEN` placeholder. |
+| [`sample_data/scraped_threads.json`](sample_data/scraped_threads.json) | Tiny synthetic example of scraper output so the build/validate steps run offline. |
 
 Data contract between the halves: whatever collects the data (agent + MCP, or your own scraper) writes a JSON array of `{source, title, question, answer, score}` items; everything downstream consumes only that file.
 
