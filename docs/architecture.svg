@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="504" height="1550" viewBox="0 0 504 1550" role="img" aria-labelledby="title description">
+  <title id="title">From web data to a fine-tuning dataset workflow from Plain-English request to Model on HF Hub</title>
+  <desc id="description">Plain-English request → Coding agent skill/SKILL.md. Coding agent skill/SKILL.md → Bright Data Web MCP (search_engine scrape_as_markdown web_data_*). Bright Data Web MCP → scraped_threads.json. scraped_threads.json → build_dataset.py dedupe · scrub PII · filter. build_dataset.py dedupe · scrub PII · filter → dataset.jsonl chat 'messages' format. dataset.jsonl chat 'messages' format → validate_dataset.py. validate_dataset.py → submit_job.py hf jobs uv run (OK). submit_job.py hf jobs uv run → train_sft.py TRL SFTTrainer + Trackio. train_sft.py TRL SFTTrainer + Trackio → Model on HF Hub (push_to_hub). validate_dataset.py → build_dataset.py dedupe · scrub PII · filter (FAIL).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="502" height="1548" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="74" y="8" width="306" height="581.99" rx="17"/>
+    <rect class="panel" x="10" y="606.99" width="434" height="396.01" rx="17"/>
+    <rect class="panel" x="8" y="1057" width="332" height="433" rx="17"/>
+    <g class="gray"><path d="M218.46,138.21 C217.08,148.27 215.54,159.55 214.04,170.51" class="edge-bg"/><path d="M218.46,138.21 C217.08,148.27 215.54,159.55 214.04,170.51" class="edge"/><polygon class="arrow" points="217.62,170.97 212.65,180.68 210.47,169.99"/></g>
+    <g class="gray"><path d="M210.81,261.33 C214.04,293.01 218.7,338.64 222.19,372.84" class="edge-bg"/><path d="M210.81,261.33 C214.04,293.01 218.7,338.64 222.19,372.84" class="edge"/><polygon class="arrow" points="225.75,372.2 223.21,382.81 218.57,372.93"/></g>
+    <g class="gray"><path d="M227,455.29 C227,465.43 227,476.78 227,487.66" class="edge-bg"/><path d="M227,455.29 C227,465.43 227,476.78 227,487.66" class="edge"/><polygon class="arrow" points="230.61,487.32 227,497.62 223.4,487.32"/></g>
+    <g class="gray"><path d="M227,570.38 C227,594.36 227,627.12 227,654.44" class="edge-bg"/><path d="M227,570.38 C227,594.36 227,627.12 227,654.44" class="edge"/><polygon class="arrow" points="230.61,654.32 227,664.62 223.4,654.32"/></g>
+    <g class="gray"><path d="M208.82,745.29 C203.6,755.98 197.83,767.82 192.31,779.14" class="edge-bg"/><path d="M208.82,745.29 C203.6,755.98 197.83,767.82 192.31,779.14" class="edge"/><polygon class="arrow" points="195.7,780.41 187.95,788.08 189.22,777.25"/></g>
+    <g class="gray"><path d="M169.91,868.34 C170.44,878.55 171.01,889.75 171.56,900.44" class="edge-bg"/><path d="M169.91,868.34 C170.44,878.55 171.01,889.75 171.56,900.44" class="edge"/><polygon class="arrow" points="175.16,900.17 172.08,910.64 167.96,900.54"/></g>
+    <g class="green"><path d="M174,983.1 C174,1015.9 174,1066.62 174,1104.65" class="edge-bg"/><path d="M174,983.1 C174,1015.9 174,1066.62 174,1104.65" class="edge"/><polygon class="arrow" points="177.61,1104.57 174,1114.87 170.4,1104.57"/></g>
+    <g class="gray"><path d="M174,1195.29 C174,1205.53 174,1216.81 174,1227.68" class="edge-bg"/><path d="M174,1195.29 C174,1205.53 174,1216.81 174,1227.68" class="edge"/><polygon class="arrow" points="177.61,1227.39 174,1237.69 170.4,1227.39"/></g>
+    <g class="gray"><path d="M174,1318.28 C174,1339.16 174,1365.42 174,1387.73" class="edge-bg"/><path d="M174,1318.28 C174,1339.16 174,1365.42 174,1387.73" class="edge"/><polygon class="arrow" points="177.61,1387.5 174,1397.8 170.4,1387.5"/></g>
+    <g class="red"><path d="M268.79,914.64 C288.76,903.05 307.31,887.81 319,868 336.17,838.91 332.63,822.9 319,792 312.92,778.21 303.33,765.7 292.6,754.81" class="edge-bg"/><path d="M268.79,914.64 C288.76,903.05 307.31,887.81 319,868 336.17,838.91 332.63,822.9 319,792 312.92,778.21 303.33,765.7 292.6,754.81" class="edge"/><polygon class="arrow" points="290.36,757.65 285.35,747.96 295.32,752.41"/></g>
+    <rect fill="var(--cluster)" x="88.5" y="12" width="277" height="34" rx="8"/><text x="227" y="34.6" class="head">1 · Collect (agent + Web MCP)</text>
+    <rect fill="var(--cluster)" x="58.5" y="610.99" width="337" height="34" rx="8"/><text x="227" y="633.59" class="head">2 · Build + validate (local, stdlib-only)</text>
+    <rect fill="var(--cluster)" x="39" y="1061" width="270" height="34" rx="8"/><text x="174" y="1083.6" class="head">3 · Train (Hugging Face Jobs)</text>
+    <g class="ink"><rect class="node" x="93.5" y="70" width="259" height="68" rx="14"/><circle class="well" cx="124.5" cy="104" r="20"/><use xlink:href="#i-send" transform="translate(111.3,90.8) scale(.55)"/><text x="244" y="110" class="main">Plain-English request</text></g>
+    <g class="blue"><rect class="node" x="108.5" y="185" width="197" height="76" rx="14"/><circle class="well" cx="139.5" cy="223" r="20"/><use xlink:href="#i-file" transform="translate(126.3,209.8) scale(.55)"/><text x="228" y="217.5" class="main">Coding agent</text><text x="228" y="240.5" class="sub">skill/SKILL.md</text></g>
+    <g class="green"><rect class="node" x="93.5" y="387" width="267" height="68" rx="14"/><circle class="well" cx="124.5" cy="421" r="20"/><use xlink:href="#i-grid" transform="translate(111.3,407.8) scale(.55)"/><text x="248" y="427" class="main">Bright Data Web MCP</text></g>
+    <g class="blue"><rect class="node" x="98.5" y="502" width="257" height="68" rx="14"/><circle class="well" cx="129.5" cy="536" r="20"/><use xlink:href="#i-file" transform="translate(116.3,522.8) scale(.55)"/><text x="248" y="542" class="main">scraped_threads.json</text></g>
+    <g class="green"><rect class="node" x="83.5" y="669" width="287" height="76" rx="14"/><circle class="well" cx="114.5" cy="707" r="20"/><use xlink:href="#i-grid" transform="translate(101.3,693.8) scale(.55)"/><text x="248" y="701.5" class="main">build_dataset.py</text><text x="248" y="724.5" class="sub">dedupe · scrub PII · filter</text></g>
+    <g class="blue"><rect class="node" x="30" y="792" width="276" height="76" rx="14"/><circle class="well" cx="61" cy="830" r="20"/><use xlink:href="#i-file" transform="translate(47.8,816.8) scale(.55)"/><text x="189" y="824.5" class="main">dataset.jsonl</text><text x="189" y="847.5" class="sub">chat 'messages' format</text></g>
+    <g class="amber"><rect class="node" x="53" y="915" width="242" height="68" rx="14"/><circle class="well" cx="84" cy="949" r="20"/><use xlink:href="#i-split" transform="translate(70.8,935.8) scale(.55)"/><text x="195" y="955" class="main">validate_dataset.py</text></g>
+    <g class="blue"><rect class="node" x="75" y="1119" width="198" height="76" rx="14"/><circle class="well" cx="106" cy="1157" r="20"/><use xlink:href="#i-code" transform="translate(92.8,1143.8) scale(.55)"/><text x="195" y="1151.5" class="main">submit_job.py</text><text x="195" y="1174.5" class="sub">hf jobs uv run</text></g>
+    <g class="violet"><rect class="node" x="28" y="1242" width="292" height="76" rx="14"/><circle class="well" cx="59" cy="1280" r="20"/><use xlink:href="#i-tune" transform="translate(45.8,1266.8) scale(.55)"/><text x="195" y="1274.5" class="main">train_sft.py</text><text x="195" y="1297.5" class="sub">TRL SFTTrainer + Trackio</text></g>
+    <g class="ink"><rect class="node" x="58.5" y="1402" width="231" height="68" rx="14"/><circle class="well" cx="89.5" cy="1436" r="20"/><use xlink:href="#i-db" transform="translate(76.3,1422.8) scale(.55)"/><text x="195" y="1442" class="main">Model on HF Hub</text></g>
+    <g class="gray"><rect class="pill" x="225.09" y="288" width="185" height="72" rx="10"/><text x="317.59" y="308.6" class="badge">search_engine</text><text x="317.59" y="329.6" class="badge">scrape_as_markdown</text><text x="317.59" y="350.6" class="badge">web_data_*</text></g>
+    <g class="green"><rect class="pill" x="178" y="1015" width="46" height="30" rx="10"/><text x="201" y="1035.6" class="badge">OK</text></g>
+    <g class="gray"><rect class="pill" x="178" y="1345" width="120" height="30" rx="10"/><text x="238" y="1365.6" class="badge">push_to_hub</text></g>
+    <g class="red"><rect class="pill" x="334.59" y="815" width="56" height="30" rx="10"/><text x="362.59" y="835.6" class="badge">FAIL</text></g>
+  </g>
+</svg>
